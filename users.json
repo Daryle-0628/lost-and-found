@@ -1,0 +1,12 @@
+[
+    {
+        "username": "testuser2",
+        "password": "scrypt:32768:8:1$3OfRpcXA5dZc0MGr$d2955f88e3ed8cdb990e212058521b89550bf78dc40f6ee0c1ea5ecdf9218f19354e2eabd78f94441916689098b7d0e9a141ce2a451e1c587795c16c47c83e62",
+        "email": "subarusingson@gmail.com"
+    },
+    {
+        "username": "testuser1",
+        "password": "scrypt:32768:8:1$Slf5oUSQ9wtoYcVM$3f73ad9fdb72b93cf8e9756485589b3aefe3a3f5d879cb33ad433808e37200542bdc9de41e760f9d5ed330f53f5080b9176ddc5cb5247b9b321b7ba2e782c02c",
+        "email": "johndarylesingson@gmail.com"
+    }
+]

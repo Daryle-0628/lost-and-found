@@ -1,0 +1,21 @@
+.navbar {
+    background-color: #4CAF50;   /* green */
+    padding: 15px 40px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.navbar a {
+    margin-right: 20px;
+    text-decoration: none;
+    color: white;   /* white text now */
+    font-weight: 500;
+}
+
+.navbar a:hover {
+    opacity: 0.85;
+}
+.navbar .logout-button {
+    background-color: #ff4d4d !important; /* Red color */
+    color: white !important;               /* Make text readable */
+    border: none;
+}

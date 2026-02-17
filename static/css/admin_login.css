@@ -1,0 +1,98 @@
+/* ----------------------- */
+/* Admin Login Page Styles */
+/* ----------------------- */
+
+/* Full-screen centered body with GIF */
+body.admin-login-body {
+    margin: 0;
+    height: 100vh;
+    background: url("../images/admin-bg.gif") no-repeat center center fixed;
+    background-size: cover;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    position: relative;
+    font-family: Arial, sans-serif;
+    color: #f1f1f1;
+}
+
+/* Dark overlay over GIF */
+body.admin-login-body::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    pointer-events: none;
+}
+
+/* Centered login container - ORIGINAL DARK COLOR */
+.login-container {
+    position: relative; /* above overlay */
+    z-index: 2;
+
+    background-color: rgba(30, 30, 50, 0.95); /* original dark color */
+    padding: 40px;
+    width: 350px;
+    border-radius: 12px;
+    text-align: center;
+
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5); /* original shadow */
+    border: none;
+}
+
+/* Headings */
+.login-container h2 {
+    color: #4fc3f7; /* dashboard blue */
+    margin-bottom: 20px;
+}
+
+/* Input fields */
+.login-container input {
+    width: 100%;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 6px;
+    border: 1px solid #666;
+    background-color: #2a2a3d; /* matches card color */
+    color: #f1f1f1;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Placeholder color */
+.login-container input::placeholder {
+    color: #ccc;
+}
+
+/* Input focus glow */
+.login-container input:focus {
+    outline: none;
+    border-color: #29b6f6;
+    box-shadow: 0 0 8px rgba(41, 182, 246, 0.5);
+}
+
+/* Remove default focus outlines */
+.login-container input:focus,
+.login-container button:focus {
+    outline: none;
+}
+
+/* Login button */
+.login-container button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    background-color: #4fc3f7; /* same as heading text */
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.2s ease;
+}
+
+/* Button hover */
+.login-container button:hover {
+    background-color: #29b6f6; /* slightly lighter blue on hover */
+}

@@ -1,0 +1,238 @@
+/* ----------------------- */
+/* General Styles & Fonts  */
+/* ----------------------- */
+body {
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+    background-color: #f9f9f9;
+    color: #333;
+}
+
+/* ----------------------- */
+/* User Navbar             */
+/* ----------------------- */
+.user-navbar {
+    display: flex;
+    align-items: center;
+    background-color: #4CAF50; /* green for users */
+    padding: 10px 20px;
+    position: sticky;  /* sticky navbar */
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.user-navbar .nav-link {
+    color: white;
+    text-decoration: none;
+    margin-right: 15px;
+    padding: 6px 12px;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+}
+
+.user-navbar .nav-link:hover {
+    background-color: #45a049;
+}
+
+.user-navbar .logout-btn {
+    background-color: #ef5350; /* red logout */
+    color: white;
+}
+
+.user-navbar .logout-btn:hover {
+    background-color: #e53935;
+}
+
+.user-navbar span {
+    margin-left: auto;
+    font-size: 14px;
+    background-color: #ffffff33;  /* semi-transparent white */
+    color: #fff;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+/* ----------------------- */
+/* Two-column layout       */
+/* ----------------------- */
+.main-container {
+    display: flex;
+    min-height: 90vh;
+}
+
+/* Left Column: Actions */
+.left-column {
+    flex: 1;
+    background-color: #ffffff;
+    padding: 60px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-right: 1px solid #ddd;
+    text-align: center;
+}
+
+.left-column h2 {
+    font-family: 'Montserrat', sans-serif;
+    color: #4CAF50;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.left-column p {
+    font-size: 18px;
+    margin-bottom: 30px;
+    max-width: 300px;
+}
+
+/* Buttons */
+.action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    max-width: 250px;
+}
+
+.btn {
+    text-decoration: none;
+    color: white;
+    padding: 12px 0;
+    text-align: center;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 500;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+.login-btn {
+    background-color: #4CAF50;
+}
+
+.login-btn:hover {
+    background-color: #45a049;
+}
+
+.register-btn {
+    background-color: #2196F3;
+}
+
+.register-btn:hover {
+    background-color: #1976D2;
+}
+
+/* Right Column: Info */
+.right-column {
+    flex: 2;
+    padding: 60px 50px;
+    background-color: #e6f7ee; /* pastel mint green */
+}
+
+.right-column h1 {
+    font-family: 'Montserrat', sans-serif;
+    color: #4CAF50;
+    margin-bottom: 20px;
+    font-size: 36px;
+}
+
+.right-column p {
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.right-column h3 {
+    color: #3e8e41;
+    margin-bottom: 10px;
+}
+
+.features-list {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 20px;
+}
+
+.features-list li {
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.cta {
+    font-weight: bold;
+    color: #2d7a34;
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.credits {
+    font-size: 14px;
+    color: #555;
+}
+
+/* ----------------------- */
+/* Responsive Design       */
+/* ----------------------- */
+@media (max-width: 900px) {
+    .main-container {
+        flex-direction: column;
+    }
+
+    .left-column,
+    .right-column {
+        width: 100%;
+        padding: 40px 20px;
+        border-right: none;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .right-column {
+        background-color: #f1fff5;
+    }
+}
+
+@media (max-width: 500px) {
+    .left-column h2 {
+        font-size: 28px;
+    }
+
+    .left-column p {
+        font-size: 16px;
+    }
+
+    .right-column h1 {
+        font-size: 28px;
+    }
+
+    .right-column p {
+        font-size: 16px;
+    }
+
+    .action-buttons {
+        gap: 10px;
+    }
+
+    .btn {
+        font-size: 14px;
+        padding: 10px 0;
+    }
+}
+/* Add this at the end of your CSS file */
+.logout-button {
+    background-color: #ff4d4d !important; /* red */
+    color: white !important;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    text-decoration: none;
+}
+
+.logout-button:hover {
+    background-color: #e60000 !important; /* slightly darker red on hover */
+}

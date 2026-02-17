@@ -1,0 +1,16 @@
+<!-- templates/navbar.html -->
+<nav class="navbar">
+    {% if session.get("role") == "admin" %}
+        <a href="/admin/dashboard" class="nav-link">Admin Dashboard</a>
+        <a href="/admin/logout" class="nav-link logout-btn">Logout</a>
+</nav>
+    {% elif session.get("role") == "user" %}
+        <a href="/" class="nav-link">Home</a>
+        <a href="/logout" class="nav-link logout-btn">Logout</a>
+        <span style="margin-left:auto;">Logged in as: <strong>{{ session.user_email }}</strong></span>
+    {% else %}
+        <a href="/" class="nav-link">Home</a>
+        <a href="/login" class="nav-link">Login</a>
+        <a href="/register" class="nav-link">Register</a>
+    {% endif %}
+</nav>

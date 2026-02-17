@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Welcome to Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+
+<h2>Admin Dashboard</h2>
+<a href="/admin/logout" class="logout-btn">Logout</a>
+
+<hr>
+
+<!-- Filter Form -->
+<form method="GET">
+    <input type="text" name="q" placeholder="Search item/email/location" value="{{ query }}">
+    <select name="status">
+        <option value="">All Status</option>
+        <option value="Active" {% if status_filter == "Active" %}selected{% endif %}>Active</option>
+        <option value="Email Notified" {% if status_filter == "Email Notified" %}selected{% endif %}>Email Notified</option>
+        <option value="Returned (Admin Confirmed)" {% if status_filter == "Returned (Admin Confirmed)" %}selected{% endif %}>Returned</option>
+    </select>
+    <input type="number" name="min_score" placeholder="Min Match Score %" value="{{ min_score }}">
+    <button type="submit">Filter</button>
+</form>
+
+<hr>
+
+<!-- Force Match Form -->
+<div class="force-match-form">
+    <h3>Force Match Two Reports</h3>
+    <form method="POST" action="/admin/force_match">
+        <label for="id1">Select Report 1:</label>
+        <select name="id1" required>
+            {% for r in reports %}
+                <option value="{{ r.id }}">{{ r.id }} - {{ r.item_name }} ({{ r.report_type }})</option>
+            {% endfor %}
+        </select>
+
+        <label for="id2">Select Report 2:</label>
+        <select name="id2" required>
+            {% for r in reports %}
+                <option value="{{ r.id }}">{{ r.id }} - {{ r.item_name }} ({{ r.report_type }})</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Force Match</button>
+    </form>
+</div>
+
+<hr>
+
+<!-- Reports Loop -->
+{% for r in reports %}
+<div class="report-card {% if r.pair_token %}matched{% endif %}">
+    <strong>{{ r.item_name }}</strong><br>
+    ID: {{ r.id }}<br>
+    Type: {{ r.report_type }}<br>
+    Location: {{ r.location }}<br>
+    Description: {{ r.description }}<br>
+    Event Time: {{ r.pretty_event_time }}<br>
+    Report Time: {{ r.pretty_report_time }}<br>
+    Email: {{ r.email }}<br>
+
+    Status:
+    {% if r.status == "Active" %}
+        <span class="status-active">{{ r.status }}</span>
+    {% elif r.status == "Email Notified" %}
+        <span class="status-email">{{ r.status }}</span>
+    {% elif r.status == "Returned (Admin Confirmed)" %}
+        <span class="status-returned">{{ r.status }}</span>
+    {% else %}
+        {{ r.status }}
+    {% endif %}<br>
+
+    {% if r.match_score %}
+        Match Score: {{ r.match_score }}{% if r.match_score != "Manual" %}%{% endif %}<br>
+    {% endif %}
+
+    {% if r.pair_token %}
+        Pair Token: {{ r.pair_token }}<br>
+    {% endif %}
+</div>
+{% endfor %}
+
+</body>
+</html>

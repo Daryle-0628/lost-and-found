@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SNMMS Lost & Found System</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Montserrat:wght@600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        /* ----------------------- */
+        /* Full-page centered layout */
+        /* ----------------------- */
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Roboto', sans-serif;
+            background-color: #f9f9f9;
+        }
+
+        .main-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            padding: 20px;
+        }
+
+        .content-box {
+            display: flex;
+            flex-direction: row;
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            overflow: hidden;
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        .left-column, .right-column {
+            padding: 40px;
+        }
+
+        .left-column {
+            flex: 1;
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-right: 1px solid #ddd;
+            text-align: center;
+        }
+
+        .left-column h2 {
+            font-family: 'Montserrat', sans-serif;
+            color: #4CAF50;
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .left-column p {
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 100%;
+            max-width: 250px;
+        }
+
+        .btn {
+            text-decoration: none;
+            color: white;
+            padding: 12px 0;
+            text-align: center;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 500;
+            transition: background-color 0.2s ease;
+        }
+
+        .login-btn {
+            background-color: #4CAF50;
+        }
+
+        .login-btn:hover {
+            background-color: #45a049;
+        }
+
+        .register-btn {
+            background-color: #2196F3;
+        }
+
+        .register-btn:hover {
+            background-color: #1976D2;
+        }
+
+        .right-column {
+            flex: 2;
+            background-color: #e6f7ee;
+        }
+
+        .right-column h1 {
+            font-family: 'Montserrat', sans-serif;
+            color: #4CAF50;
+            margin-bottom: 20px;
+            font-size: 36px;
+        }
+
+        .right-column p {
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .right-column h3 {
+            color: #3e8e41;
+            margin-bottom: 10px;
+        }
+
+        .features-list {
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 20px;
+        }
+
+        .features-list li {
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .cta {
+            font-weight: bold;
+            color: #2d7a34;
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .credits {
+            font-size: 14px;
+            color: #555;
+        }
+
+        /* Responsive for small screens */
+        @media screen and (max-width: 900px) {
+            .content-box {
+                flex-direction: column;
+            }
+
+            .left-column {
+                border-right: none;
+                border-bottom: 1px solid #ddd;
+            }
+        }
+    </style>
+</head>
+<body>
+    {% include 'user_navbar.html' %}
+
+    <div class="main-container">
+        <div class="content-box">
+            <!-- Left Column: Actions -->
+            <div class="left-column">
+                <h2>Welcome!</h2>
+                <p>
+                    {% if logged_in %}
+                    Glad to see you, <br>
+                      {{ username }}! <br><br>
+                        Choose an action below.
+                    {% else %}
+                        Please login or register to access the SNMMS Lost & Found System.
+                    {% endif %}
+                </p>
+                <div class="action-buttons">
+                    {% if logged_in %}
+                        <a href="/reports" class="btn login-btn">View All Reports</a>
+                        <a href="/report" class="btn register-btn">Report Item</a>
+                    {% else %}
+                        <a href="/login" class="btn login-btn">Login</a>
+                        <a href="/register" class="btn register-btn">Register</a>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Right Column: Info -->
+            <div class="right-column">
+                <h1>SNMMS LOST & FOUND System</h1>
+                <p>
+                    Our mission is to help students and staff report and find lost items efficiently. 
+                    The system ensures nothing gets misplaced by centralizing all lost and found items.
+                    Our vision is a campus where no item is lost for long, and all belongings are returned to their rightful owners quickly.
+                </p>
+                <p>
+                    Goals of the system include providing easy reporting, instant notifications, and clear status tracking of lost and found items.
+                    Serving as an efficient partner to traditional lost and found methods.
+        
+                </p>
+                    Please note: You must be logged in to use the system's features.
+                <h3>Key Features:</h3>
+                <ul class="features-list">
+                    <li>📌 Report lost or found items quickly</li>
+                    <li>🔍 View all lost and found items</li>
+                    <li>📧 Receive notifications for matched items</li>
+                    <li>✅ Confirm returns and track items efficiently</li>
+                </ul>
+                <p class="cta">
+                    Start using the system today to keep your belongings safe!
+                </p>
+                <p class="credits">
+                    Developed by SNMMS Reliability Team | © 2026 SNMMS Lost & Found
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

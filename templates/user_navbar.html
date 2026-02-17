@@ -1,0 +1,13 @@
+<nav class="user-navbar">
+    {% if session.get("role") == "user" %}
+        <a href="/" class="nav-link">Home</a>
+        <a href="/report" class="nav-link">Report Item</a>
+        <a href="/reports" class="nav-link">View All Reports</a>
+        <a href="/logout" class="nav-link logout-btn">Logout</a>
+        <span style="margin-left:auto;">Logged in as: <strong>{{ session.user_email }}</strong></span>
+    {% else %}
+        <a href="/" class="nav-link">Home</a>
+        <a href="/login" class="nav-link">Login</a>
+        <a href="/register" class="nav-link">Register</a>
+    {% endif %}
+</nav>

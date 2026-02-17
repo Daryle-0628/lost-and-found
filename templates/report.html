@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Report Lost/Found Item</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Montserrat:wght@600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Roboto', sans-serif;
+            background-color: #f4f7f6;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background-color: #4CAF50;
+            padding: 15px 40px;
+        }
+
+        .navbar a {
+            margin-right: 20px;
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+        }
+
+        .navbar a:hover {
+            opacity: 0.85;
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 60px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            color: #4CAF50;
+            margin-bottom: 25px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            background-color: #4CAF50;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        .user-info {
+            margin-bottom: 20px;
+            font-size: 14px;
+            color: #555;
+        }
+        
+      
+.logout-button {
+    background-color: #ff4d4d !important;
+    color: white !important;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    text-decoration: none;
+}
+.logout-button:hover {
+    background-color: #e60000 !important;
+}
+
+
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    {% if session.get("user_email") %}
+        <a href="/">Home</a>
+        <a href="/report">Report Item</a>
+        <a href="/reports">View Reports</a>
+        <a href="/logout" class="logout-button">Logout</a>
+    {% else %}
+        <a href="/">Home</a>
+        <a href="/login">Login</a>
+        <a href="/register">Register</a>
+    {% endif %}
+</div>
+
+<div class="form-container">
+    <h1>Report Lost/Found Item</h1>
+
+    {% if session.get("user_email") %}
+        <p class="user-info">Reporting as: <strong>{{ session.get("user_email") }}</strong></p>
+    {% endif %}
+
+    <form action="/report" method="POST">
+        <input type="text" name="item_name" placeholder="Item Name" required>
+
+        <textarea name="description" placeholder="Describe the item..." required></textarea>
+
+        <input type="text" name="location" placeholder="Location" required>
+
+        <input type="datetime-local" name="event_time">
+
+        <select name="report_type" required>
+            <option value="">Select Type</option>
+            <option value="Lost">Lost</option>
+            <option value="Found">Found</option>
+        </select>
+
+        <button type="submit">Submit Report</button>
+    </form>
+</div>
+    <script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const now = new Date();
+        now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+        document.querySelector('input[type="datetime-local"]').value = now.toISOString().slice(0,16);
+    });
+</script>
+
+
+</body>
+</html>

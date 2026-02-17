@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Reports - Lost & Found</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Montserrat:wght@600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Roboto', sans-serif;
+            background-color: #f4f7f6;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background-color: #4CAF50;
+            padding: 15px 40px;
+        }
+
+        .navbar a {
+            margin-right: 20px;
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+        }
+
+        .navbar a:hover {
+            opacity: 0.85;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            color: #4CAF50;
+            margin-bottom: 30px;
+        }
+
+        .reports-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .report-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+            transition: transform 0.2s ease;
+        }
+
+        .report-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .report-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .lost { background-color: #4CAF50; }
+        .found { background-color: #2196F3; }
+
+        .details {
+            font-size: 14px;
+            color: #555;
+            margin-top: 10px;
+            line-height: 1.5;
+        }
+
+        .empty {
+            text-align: center;
+            color: #777;
+            margin-top: 40px;
+        }
+
+       
+.logout-button {
+    background-color: #ff4d4d !important;
+    color: white !important;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    text-decoration: none;
+}
+.logout-button:hover {
+    background-color: #e60000 !important;
+}
+
+
+    </style>
+</head>
+<body>
+    
+<div class="navbar">
+    {% if session.get("user_email") %}
+        <a href="/">Home</a>
+        <a href="/report">Report Item</a>
+        <a href="/reports">View Reports</a>
+        <a href="/logout" class="logout-button">Logout</a>
+    {% else %}
+        <a href="/">Home</a>
+        <a href="/login">Login</a>
+        <a href="/register">Register</a>
+    {% endif %}
+</div>
+
+<div class="container">
+    <h1>All Reported Items</h1>
+
+    {% if reports %}
+        <div class="reports-grid">
+            {% for report in reports %}
+            <div class="report-card">
+                <div class="report-title">{{ report.item_name }}</div>
+
+                <span class="badge {% if report.report_type == 'Lost' %}lost{% else %}found{% endif %}">
+                    {{ report.report_type }}
+                </span>
+
+                <p>{{ report.description }}</p>
+
+                <div class="details">
+                    Location: {{ report.location }}<br>
+                    Event Time: {{ report.pretty_event_time }}<br>
+                    At: {{ report.pretty_report_time }}
+                    (<span class="time-ago" data-time="{{ report.report_time }}"></span>)<br>
+                    Status: {{ report.status }}
+                </div>
+
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="empty">No reports yet!</p>
+    {% endif %}
+</div>
+
+<script>
+    // Time Ago script
+    function timeAgo(dateStr) {
+        const now = new Date();
+        const past = new Date(dateStr);
+        const diff = Math.floor((now - past) / 1000); // seconds
+
+        if (diff < 60) return `${diff} seconds ago`;
+        if (diff < 3600) return `${Math.floor(diff / 60)} minutes ago`;
+        if (diff < 86400) return `${Math.floor(diff / 3600)} hours ago`;
+        if (diff < 2592000) return `${Math.floor(diff / 86400)} days ago`;
+        return past.toLocaleDateString();
+    }
+
+    document.querySelectorAll('.time-ago').forEach(el => {
+        const timeStr = el.getAttribute('data-time');
+        el.textContent = timeAgo(timeStr);
+    });
+</script>
+
+</body>
+</html>

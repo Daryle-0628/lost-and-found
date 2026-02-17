@@ -1,0 +1,140 @@
+/* ----------------------- */
+/* Dashboard / Admin Pages */
+/* ----------------------- */
+
+/* Global styles */
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    background-color: #1e1e2f; /* dark background */
+    color: #f1f1f1;            /* light text */
+}
+
+/* Navbar logout button (cherry red) */
+.navbar .logout-btn {
+    background-color: #ef5350;  /* cherry red */
+    color: white;
+    font-weight: bold;
+    padding: 6px 12px;
+    border-radius: 4px;
+    text-decoration: none;      /* remove underline */
+    transition: background-color 0.2s ease;
+}
+
+.navbar .logout-btn:hover {
+    background-color: #e53935;  /* darker cherry red on hover */
+}
+
+h2, h3 {
+    color: #4fc3f7; /* light blue headings */
+}
+
+/* Report Cards */
+.report-card {
+    border: 1px solid #444;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 8px;
+    background-color: #2a2a3d; /* dark card */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+}
+
+/* Status Badges */
+.status-active {
+    color: white;
+    background-color: #29b6f6; /* bright blue */
+    padding: 1px 7px;
+    border-radius: 4px;
+}
+
+.status-email {
+    color: white;
+    background-color: #4caf50; /* green */
+    padding: 1px 7px;
+    border-radius: 4px;
+}
+
+.status-returned {
+    color: white;
+    background-color: #ef5350; /* red */
+    padding: 1px 7px;
+    border-radius: 4px;
+}
+
+/* Force Match Form */
+.force-match-form {
+    border: 1px solid #555;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    background-color: #2a2a3d; /* dark gray */
+}
+
+label {
+    margin-right: 10px;
+}
+
+select, input {
+    margin-right: 10px;
+    padding: 5px;
+    border-radius: 4px;
+    border: 1px solid #666;
+}
+
+button {
+    background-color: #29b6f6;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #4fc3f7;
+}
+
+.matched {
+    border-color: #29b6f6;
+    background-color: #1e2a3d; /* slightly lighter */
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    background-color: #1e1e2f;
+    padding: 10px 20px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #444;
+}
+
+.navbar .nav-link {
+    color: #f1f1f1;
+    text-decoration: none;
+    margin-right: 15px;
+    padding: 6px 12px;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+}
+
+.navbar .nav-link:hover {
+    background-color: #4fc3f7;
+}
+
+.logout-btn {
+    background-color: #ef5350;  /* cherry red */
+    color: white;
+    font-weight: bold;
+    padding: 4px 12px;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.logout-btn:hover {
+    background-color: #e53935;
+}
+
+
